@@ -1,6 +1,18 @@
-[package]
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
 name = "qs-quic"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.95"
+publish = false
 
-[dependencies]
+[workspace.dependencies]
+ring = { path = "crates/ring" }
+connection = { path = "crates/connection" }
+shared = { path = "crates/shared" }
+
+[workspace.lints.rust]
+

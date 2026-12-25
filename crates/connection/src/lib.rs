@@ -61,32 +61,7 @@ impl Connection {
         })
     }
 
-    // pub fn new_connected(config: ConnectionConfig) -> io::Result<Self> {
-    //     let sock = match &config.address {
-    //         Address::V6(v6) => UdpSocket::bind(v6),
-    //         Address::V4(v4) => UdpSocket::bind(v4),
-    //     }?;
-    //     match &config.connected_address.as_ref().map_or_else(
-    //         || {
-    //             Err(io::Error::new(
-    //                 io::ErrorKind::NotFound,
-    //                 "no connected_address supplied",
-    //             ))
-    //         },
-    //         |v| Ok(v),
-    //     )? {
-    //         Address::V6(v6) => sock.connect(v6),
-    //         Address::V4(v4) => sock.connect(v4),
-    //     }?;
-    //     Ok(Self {
-    //         sock: sock,
-    //         address: config.address,
-    //         connected_address: config.connected_address,
-    //     })
-    // }
-
-    pub fn connect(&mut self, address: Address) -> io::Result<()> {
-        self.connected_address = Some(address);
+    pub fn connect(&mut self) -> io::Result<()> {
         self.sock
             .connect(self.connected_address().unwrap().to_socket_addrs_v4())
     }
@@ -97,6 +72,10 @@ impl Connection {
 
     pub fn recv(&self, buf: &mut [u8]) -> io::Result<(usize, SocketAddr)> {
         self.sock.recv_from(buf)
+    }
+
+    pub fn set_connected_address(&mut self, address: Address) {
+        self.connected_address = Some(address);
     }
 
     pub fn connected_address(&self) -> Option<Address> {

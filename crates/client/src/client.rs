@@ -16,10 +16,10 @@ pub struct Client {
 
 impl Client {
     pub fn new(address: Address, connected_address: Address) -> Result<Self, io::Error> {
-        let cfg = ConnectionConfig::new(address, None);
+        let cfg = ConnectionConfig::new(address, Some(connected_address));
 
         let mut conn = Connection::new_unconnected(cfg)?;
-        conn.connect(connected_address)?;
+        conn.connect()?;
         Ok(Self { conn })
     }
 }

@@ -19,9 +19,6 @@ impl Server {
     }
 }
 
-// so we need three channels right?
-//
-
 pub fn run(srv: Server) -> io::Result<()> {
     let mut buf: [u8; MAX_BUF_SIZE] = [0; MAX_BUF_SIZE];
     loop {
